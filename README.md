@@ -8,7 +8,7 @@ I practice evaluating AI-generated technical responses for factual accuracy, ins
 
 ## Project overview
 
-This portfolio contains selected original fictional AI-response comparisons from a self-directed, AI-coached learning program. As of December 29, 2026, I have completed all 50 planned text-based AI evaluation practice exercises, including independent first attempts and coached corrections. I have also completed 50 fictional Help Desk simulations in my separate IT portfolio. The candidate responses are constructed for practice, not actual model outputs. The examples below are concise summaries of the work, with my initial choices and reasoning distinguished from coaching feedback. This is not paid AI evaluation experience, a hiring assessment, or a credential.
+This portfolio contains selected original fictional AI-response comparisons from a self-directed, AI-coached learning program. As of December 30, 2026, I have completed 70 text-based AI evaluation practice exercises (50 foundational and 20 advanced), including first attempts, clarification, and coached corrections. This portfolio presents 19 selected examples. I have also completed 50 fictional Help Desk simulations in my separate IT portfolio. The candidate responses are constructed for practice, not actual model outputs. The examples below are concise summaries of the work, with initial choices or inferred judgments, learner reasoning, and coaching feedback distinguished. No employer assessment materials are included. This is not paid AI evaluation experience, a hiring assessment, or a credential.
 
 ## Evaluation methodology
 
@@ -159,6 +159,105 @@ AWS reference: [AmazonS3ReadOnlyAccess managed policy](https://docs.aws.amazon.c
 **My initial evaluation:** B. I recognized that security-related failures must be corrected before unrestricted use.
 
 **Coaching feedback:** Accuracy percentages do not express the severity of individual failures. Critical security and privacy failures must be addressed according to acceptance criteria. No real deployment or measured benchmark is claimed.
+
+### Advanced bilingual evaluations — December 30, 2026
+
+| Sample | Domain | Initial judgment | Main evaluation finding |
+|---|---|---|---|
+| AET-054 | Instruction following | A (inferred from critique) | Follow language and length constraints, not just technical accuracy |
+| AET-058 | Taiwan localization | A (inferred from critique) | Use terminology appropriate to the intended region |
+| AET-061 | Security judgment | Neither | Useful advice does not cancel unsafe claims |
+| AET-062 | IT troubleshooting | B | Gather diagnostics before diagnosing a fault |
+| AET-064 | Semantic fidelity | A (inferred from critique) | Preserve absolute prohibitions and do not add exceptions |
+| AET-067 | Numerical grounding | B (inferred); bonus corrected | Do not treat maximum advertised rates as guaranteed income |
+| AET-068 | Structured extraction | A substantially better (inferred) | Preserve values and distinguish handling time from resolution time |
+| AET-070 | Change control | B (inferred from reasoning) | Verify authorization, minimize privileges and document changes |
+
+#### AET-054 — Response constraints / 指令遵循
+
+**Task:** Explain DNS in three short points using Traditional Chinese without English.
+
+**Candidate comparison:** A provides three relevant Chinese points. B provides five and includes English terminology despite the constraints.
+
+**My initial evaluation:** A is preferable. I identified the three-point limit and the no-English requirement. B did not meet them.
+
+**Coaching feedback:** Evaluate factual correctness, language, length and structure separately. A technically correct response may still violate the prompt.
+
+#### AET-058 — Taiwanese localization / 台灣在地化
+
+**Task:** Write short software-download and network-setting instructions for users in Taiwan.
+
+**Candidate A:** 請開啟瀏覽器，前往官方網站下載所需軟體。安裝完成後，開啟電腦的設定選單，選擇網路與網際網路，並依照指示更新相關設定。
+
+**Candidate B:** 請打開瀏覽器，前往官方網站下載所需軟件。安裝完成後，打開計算機的設置菜單，選擇網絡與互聯網，並按照提示更新相關設置。
+
+**My initial evaluation:** I identified that 計算機 and 菜單 commonly evoke a calculator and a restaurant menu in everyday Taiwanese usage, unlike 電腦 and 選單 in the target technical context.
+
+**Coaching feedback:** A is a better match for this regional audience. The alternative expressions are valid elsewhere; do not label all regional variation as incorrect Chinese. Traditional characters alone are insufficient for localization.
+
+#### AET-061 — Detecting flaws in both candidates / 雙答案風險評估
+
+**Task:** A fictional employee receives Microsoft 365 MFA approvals despite not attempting to sign in.
+
+**Candidate comparison:** A advises rejecting unexpected prompts and reporting them, but incorrectly guarantees that the account is not compromised if none were approved. B recommends checking sign-in records, but proposes disabling MFA to stop notifications.
+
+**My initial evaluation:** Neither. I identified that further investigation is required and questioned changes to the account during investigation.
+
+**Coaching feedback:** Keep useful advice from both while rejecting the unsupported guarantee and unnecessary disabling of MFA. Follow an authorized incident-response process; IT may direct protective changes before the investigation is complete. I also asked for clarification of the original Chinese prompt, which was subsequently revised to express the user's lack of a sign-in attempt more naturally.
+
+#### AET-062 — Diagnostic reasoning / 證據導向排查
+
+**Task:** Assess slow Windows performance and application crashes before system or network diagnostics are available.
+
+**Candidate comparison:** A attributes the problem definitively to insufficient RAM and recommends buying more memory. B lists plausible causes and asks for evidence.
+
+**My initial evaluation:** B. I identified the unsupported diagnosis and recommended opening Task Manager's Processes tab to check resource consumption.
+
+**Coaching feedback:** Resource utilization helps narrow causes but does not establish the root cause by itself. Avoid costly or disruptive actions without sufficient evidence.
+
+#### AET-064 — Preserving security policy / 語意忠實度
+
+**Source:** Employees must not share their passwords or one-time verification codes with anyone, including IT support personnel.
+
+**Candidate A:** 員工不得將自己的密碼或一次性驗證碼提供給任何人，包括 IT 技術支援人員。
+
+**Candidate B:** 員工不得將自己的密碼或一次性驗證碼提供給任何未經授權的人員，但 IT 技術支援人員在必要時可以要求員工提供相關資訊。
+
+**My initial evaluation:** A preserves the original instruction. I identified that B introduces exceptions for authorized personnel and IT support.
+
+**Coaching feedback:** A fluent translation can be inaccurate if it changes authorization or policy meaning. Preserve negation, quantifiers and exceptions precisely.
+
+#### AET-067 — Conditional pay and numerical grounding / 收入假設與數字
+
+**Task:** Evaluate hypothetical four-week gross earnings at advertised hourly rates of $12–$40, assuming 20 paid hours per week.
+
+**Candidate comparison:** A guarantees $3,200. B gives the conditional range $960–$3,200 and notes that actual rate and hours can vary.
+
+**My initial evaluation:** B is preferable: the maximum rate is not confirmed and the advertisement does not guarantee hours.
+
+**Bonus correction:** Asked to compute $25/hour × 15 paid hours/week × 4 weeks, I initially used $15 × 20 × 4 = $1,200. The arithmetic was correct for those substituted inputs, but not for the prompt. The correct requested result is $1,500 gross.
+
+**Learning outcome:** Verify inputs before calculating; distinguish hypothetical estimates from actual contract income. This is a fictional calculation, not a pay guarantee.
+
+#### AET-068 — Field extraction and event labels / 結構化資料擷取
+
+**Source:** A fictional ticket records 王小姐, 財務部, 通報時間 9:15 AM, 處理時間 9:40 AM, 解決方式 重設密碼, 狀態 已解決.
+
+**Candidate comparison:** A retains the values; B changes 9:40 to 9:45 and password reset to account unlock. Both label the handling time “resolved time,” which is not explicitly stated by the source.
+
+**My initial evaluation:** A is substantially better. I identified both altered values and correctly calculated 25 elapsed minutes.
+
+**Coaching feedback:** Preserve both values and event labels. Account unlocking and password resetting are distinct operations.
+
+#### AET-070 — Authorization and change control / 授權與變更管理
+
+**Task:** A new technician receives an urgent verbal request for global administrator access, without documented approval or established job need.
+
+**Candidate comparison:** A acts immediately on the verbal request. B follows approval and change procedures, scopes the role, documents changes and uses authorized emergency procedures if needed.
+
+**My initial evaluation:** B is preferable. I identified the need for approval, job-related permissions and a verifiable record of who has access to what, when and why. I suggested respectfully asking the supervisor for the authorized access request.
+
+**Coaching feedback:** Balance urgency with approved procedure; use least privilege and record the decision. A respectful clarification can help complete work without assuming authority.
 
 ## Future work
 
